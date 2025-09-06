@@ -1,0 +1,22 @@
+# Java / Maven specific
+/image-gallery/target/
+/image-gallery/.classpath
+/image-gallery/.project
+/image-gallery/.settings/
+/image-gallery/*.iml
+
+# Python specific
+/image-analyzer/venv-cv/
+/image-analyzer/__pycache__/
+/image-analyzer/*.pyc
+/image-analyzer/uploads/
+/image-analyzer/sentiment_model.pkl
+/image-analyzer/vectorizer.pkl
+/image-analyzer/IMDB Dataset.csv
+/image-analyzer/imagenet_class_index.json
+/image-analyzer/test_image.jpg
+
+# IDE files
+.idea/
+.vscode/
+*.log

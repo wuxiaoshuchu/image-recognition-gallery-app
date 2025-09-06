@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>智能图像识别画廊</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 50px auto; }
+        .container { display: flex; gap: 20px; align-items: flex-start; }
+        .upload-form { flex: 1; }
+        .result { flex: 2; padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9; }
+        img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+        ul { padding-left: 20px; }
+    </style>
+</head>
+<body>
+    <h1>智能图像识别画廊</h1>
+    <div class="container">
+        <div class="upload-form">
+            <h2>上传图片进行分析</h2>
+            <form method="post" action="/upload" enctype="multipart/form-data">
+                <input type="file" name="imageFile" accept="image/*" required>
+                <br><br>
+                <button type="submit">上传并分析</button>
+            </form>
+        </div>
+
+        <div class="result" th:if="${image_data_uri != null}">
+            <h2>分析结果</h2>
+            <img th:src="${image_data_uri}" alt="Uploaded Image">
+            <h3>识别出的标签:</h3>
+            <ul>
+                <li th:each="label : ${labels}" th:text="${label}"></li>
+            </ul>
+        </div>
+         <div class="result" th:if="${error_message != null}">
+            <h2>分析出错</h2>
+            <p th:text="${error_message}"></p>
+        </div>
+    </div>
+</body>
+</html>
